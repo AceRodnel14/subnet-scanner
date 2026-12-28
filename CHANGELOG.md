@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 - 2026-12-21
+
+- Added a custom SVG icon option in the Appearance panel to change the in-page logo and browser tab icon, saved in your browser with a one-click reset back to the default or configured server icon.
+
 ## 0.2.0 - 2026-11-09
 
 - Merge requests show code checks and container vulnerability reports before changes are merged and publish scan metrics for dashboards.

@@ -1,5 +1,11 @@
+import { useAppIcon } from '../icon'
+
 /** App mark: white rounded square with a green "IP" and a red "?". Fixed colours, so it looks the same in both themes; keep in sync with public/favicon.svg. */
 export function Logo({ height = 32 }: { height?: number }) {
+  const customIcon = useAppIcon()
+  if (customIcon) {
+    return <img className="logo custom-logo" src={customIcon} height={height} width={height} alt="" aria-hidden="true" />
+  }
   return (
     <svg className="logo" viewBox="0 0 24 24" height={height} width={height} aria-hidden="true" focusable="false">
       <rect width="24" height="24" rx="4.5" fill="#fff" />

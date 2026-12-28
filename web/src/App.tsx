@@ -5,16 +5,14 @@ import { Appearance } from './components/Appearance'
 import { Logo } from './components/Logo'
 import { Menu } from './components/Menu'
 import { ErrorNote, Modal, Spinner, errMsg } from './components/ui'
+import { setDefaultFavicon } from './icon'
 import { clearLastScan, loadLastScan, saveLastScan, type LastScan } from './lastScan'
 
-/** Use the ICO favicon when the server has a custom icon; otherwise the template SVG stays. */
+/** Use the ICO favicon as the default when the server has a custom icon; otherwise the template SVG stays. */
 function useFavicon(hasIcon: boolean | undefined) {
   useEffect(() => {
-    if (!hasIcon) return
-    const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
-    if (!link) return
-    link.type = 'image/x-icon'
-    link.href = '/favicon.ico'
+    if (hasIcon) setDefaultFavicon('/favicon.ico', 'image/x-icon')
+    else setDefaultFavicon('/favicon.svg', 'image/svg+xml')
   }, [hasIcon])
 }
 
