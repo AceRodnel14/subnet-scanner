@@ -15,6 +15,7 @@ type Config struct {
 	LogLevel      slog.Level
 	DefaultSubnet string // validated like /api/scan input
 	Icon          string // path of the favicon file; empty for none
+	Version       string // release version set by main
 }
 
 // LoadConfig reads the config through getenv (os.Getenv, or a map in tests).

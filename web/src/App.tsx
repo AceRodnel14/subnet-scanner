@@ -119,7 +119,11 @@ export function App() {
         <span className="brand">
           <Logo height={28} /> Subnet Scanner
         </span>
-        <Menu label="Menu" items={[{ label: 'Appearance', onClick: () => setAppearance(true) }]} />
+        <Menu
+          label="Menu"
+          items={[{ label: 'Appearance', onClick: () => setAppearance(true) }]}
+          footer={info?.version ? `subnet-scanner v${info.version}` : undefined}
+        />
       </header>
       <main className="page">
         {error && <ErrorNote error={error} />}

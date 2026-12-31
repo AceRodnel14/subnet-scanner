@@ -32,6 +32,7 @@ func New(cfg Config, static fs.FS, pinger scanner.Pinger) http.Handler {
 			"base_url":       cfg.BaseURL,
 			"default_subnet": cfg.DefaultSubnet,
 			"has_icon":       cfg.Icon != "",
+			"version":        cfg.Version,
 		})
 	})
 	mux.HandleFunc("POST /api/scan", scanHandler(pinger))

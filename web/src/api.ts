@@ -1,5 +1,5 @@
 // Typed client for the Go API. Same origin in production (embedded UI), proxied in dev.
-export type Info = { base_url: string; default_subnet: string; has_icon: boolean }
+export type Info = { base_url: string; default_subnet: string; has_icon: boolean; version?: string }
 export type ScanResult = { ip: string; alive: boolean }
 
 /** Error text from a failed response: the server sends a plain message (400) or a hint (503). */
